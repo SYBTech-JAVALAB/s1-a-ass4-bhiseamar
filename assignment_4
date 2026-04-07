@@ -1,0 +1,77 @@
+package java4;
+import java.util.Scanner;
+
+abstract class account{
+	protected double balance;
+	abstract void deposit(double amount);
+	abstract void withdraw(double amount);
+	void display_balance() {
+		System.out.println("Current balance:" + balance);
+	}
+	account(double balance){
+	this.balance = balance;
+	}
+}
+class savings_account extends account{
+	savings_account(double balance){
+		super(balance);
+	}
+	void deposit(double amount) {
+		balance = balance + amount;
+		System.out.println("Updated balance:" + balance);
+	}
+	void withdraw(double amount) {
+		if(balance<=1000) {
+		System.out.println("Maintain minimum balance 1000.");
+	}
+	else {
+		balance = balance - amount;
+		System.out.println("Updated balance:" + balance);
+	}
+  }
+}
+class current_account extends account{
+	current_account(double balance){
+		super(balance);
+	}
+	void deposit(double amount) {
+		balance = balance + amount;
+		System.out.println("Updated balance:" + balance);
+	}
+	void withdraw(double amount) {
+		if(amount>5000) {
+			System.out.println("Overdraft limit is 5000.");
+	}
+
+	else {
+		balance = balance - amount;
+		System.out.println("Updated balance:" + balance);
+		}
+	}
+}
+public class bank {
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter initial balance for savings account:");
+		double balance = sc.nextDouble();
+		savings_account sa = new savings_account(balance);
+		System.out.println("Enter amount to deposit:");
+		
+		double amount = sc.nextDouble();
+		sa.deposit(amount);
+		System.out.println("Enter amount to withdraw:");
+		double w_amount = sc.nextDouble();
+		sa.withdraw(w_amount);
+		sa.display_balance();
+		System.out.println("\nEnter initial balance for current account:");
+		double cbalance = sc.nextDouble();
+		current_account ca = new current_account(cbalance);
+		System.out.println("Enter amount to deposit:");
+		double amt = sc.nextDouble();
+		ca.deposit(amt);
+		System.out.println("Enter amount to withdraw:");
+		double w_amt = sc.nextDouble();
+		ca.withdraw(w_amt);
+		ca.display_balance();
+		}
+}
